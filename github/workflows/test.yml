@@ -1,0 +1,34 @@
+name: Run Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  jest:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        # Se o projeto Expo estiver na raiz, use "."
+        # Se estiver em uma subpasta (ex.: mobile), altere para "mobile"
+        working-directory: .
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar suíte de testes (Jest)
+        run: npm test -- --watchAll=false
