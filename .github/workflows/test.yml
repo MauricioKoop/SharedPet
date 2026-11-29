@@ -12,9 +12,7 @@ jobs:
 
     defaults:
       run:
-        # Se o projeto Expo estiver na raiz, use "."
-        # Se estiver em uma subpasta (ex.: mobile), altere para "mobile"
-        working-directory: .
+        working-directory: backend
 
     steps:
       - name: Checkout do código
@@ -25,10 +23,10 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
-          cache-dependency-path: package-lock.json
+          cache-dependency-path: backend/package-lock.json
 
       - name: Instalar dependências
         run: npm ci
 
       - name: Executar suíte de testes (Jest)
-        run: npm test -- --watchAll=false
+        run: npm test
