@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "d7e96d7f-1598-4d42-aff0-bac0dbf11d44"
+      }
+    },
+    "android": {
+      "package": "com.mauriciokoop.frontend"
+    }
+  }
+}
